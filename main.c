@@ -7,20 +7,27 @@ struct Book {
 };
 
 void main(void) {
-    struct Book *p;
+    int i;
+    struct Book **bookshelf;
 
-    p = (struct Book *)malloc(sizeof(struct Book));
-    if (p==NULL) {
-        printf("memory alloc error!\n");
-        return -1;
+    bookshelf = (struct Book **)malloc(3*sizeof(struct Book *));
+    for (i=0; i<3; i++) {
+        bookshelf[i] = (struct Book *)malloc(10*sizeof(struct Book));
     }
 
-    p->number = 1;
-    strcpy(p->title, "C Programming");
+    bookshelf[1][3].number = 5;
+    strcpy(bookshelf[1][3].title, "C++ Programming");
 
-    (p+1)->number = 2;
-    strcpy((p+1)->title, "Electronics");
+    (bookshelf[2]+4)->number = 3;
+    strcpy((bookshelf[2]+4)->title, "Communications Theory");
 
-    free(p);
+    printf("book (1,3) : %i, %s\n", (bookshelf[1]+3)->number, (bookshelf[1]+3)->title);
+    printf("book (2,4) : %i, %s\n", (bookshelf[2][4]).number, (bookshelf[2][4]).title);
+
+    for (i=0; i<3; i++) {
+        free(bookshelf[i]);
+    }
+    free(bookshelf);
+
     return;
 }
